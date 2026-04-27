@@ -23,8 +23,10 @@ def choose_location():
     while True:
         print("\n--- CHOOSE YOUR LOCATION ---")
         print("1) The Locked Basement")
+        print("\nCooming Soon....")
         print("2) The Midnight Library")
         print("3) Grandfather's Room")
+        print("")
         print("4) Back to the Main Menu")
 
         choice = ask_int("Choose: ", 1, 4)

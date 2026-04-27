@@ -67,6 +67,7 @@ def show_tutorial():
 def show_locations_info():
     print("\n--- LOCATIONS ---")
     print("1. The Locked Basement")
+    print("\nCooming Soon....")
     print("2. The Midnight Library")
     print("3. Grand Father's Room")
     print("\nChoose locations after starting the game.\n")
