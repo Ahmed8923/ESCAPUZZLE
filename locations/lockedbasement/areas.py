@@ -7,7 +7,7 @@ def build_areas():
         "Corridor": {
             "desc": "You find yourself in a tiny corridor. You see some light coming from the front.",
             "exits": {
-                "front": "North"
+                "1": "North"
             },
             "items": ["Torch", "Hammer"],
             "puzzle": None
@@ -16,9 +16,9 @@ def build_areas():
         "North": {
             "desc": "A narrow hallway with doors leading to storage and boxes.",
             "exits": {
-                "storage": "Storage",
-                "boxes": "Boxes",
-                "back": "Corridor"
+                "1": "Storage",
+                "2": "Boxes",
+                "3": "Corridor"
             },
             "items": [],
             "puzzle": None
@@ -27,9 +27,9 @@ def build_areas():
         "Storage": {
             "desc": "A small storage room full of dusty shelves.",
             "exits": {
-                "north": "North",
-                "boxes": "Boxes",
-                "door": "Door"
+                "1": "North",
+                "2": "Boxes",
+                "3": "Door"
             },
             "items": ["Screwdriver"],
             "puzzle": None
@@ -38,9 +38,9 @@ def build_areas():
         "Boxes": {
             "desc": "Several old boxes are stacked here.",
             "exits": {
-                "storage": "Storage",
-                "north": "North",
-                "door": "Door"
+                "1": "Storage",
+                "2": "North",
+                "3": "Door"
             },
             "items": ["Keys", "Note"],
             "puzzle": None
@@ -49,10 +49,10 @@ def build_areas():
         "Door": {
             "desc": "A locked door leading to the basement stairs.",
             "exits": {
-                "storage": "Storage",
-                "boxes": "Boxes",
-                "north": "North",
-                "stairs": "Stairs"
+                "1": "Storage",
+                "2": "Boxes",
+                "3": "North",
+                "4": "Stairs"
             },
             "items": [],
             "puzzle": None
@@ -61,8 +61,8 @@ def build_areas():
         "Stairs": {
             "desc": "A dark staircase leading down.",
             "exits": {
-                "up": "Door",
-                "down": "Door2"
+                "1": "Door",
+                "2": "Door2"
             },
             "items": [],
             "puzzle": None
@@ -71,7 +71,7 @@ def build_areas():
         "Door2": {
             "desc": "A heavy metal door blocks your path. A riddle is carved into it.",
             "exits": {
-                "back": "Stairs"
+                "1": "Stairs"
             },
             "items": [],
             "puzzle": "riddle"

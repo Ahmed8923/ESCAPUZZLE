@@ -23,63 +23,111 @@ def show_areas(areas, state):
     print("\n" + "=" * 40)
     print("Area:", state["current_area"])
     print(area["desc"])
-    print("Exits:", ", ".join(area["exits"].keys()))
 
-def show_actions():
 
-    print("\n--- ACTIONS ---")
-    print("1) Move")
-    print("2) Inventory")
-    print("3) Puzzle")
-    print("4) Quit")
+    if area["items"]:
+        print("Items here:", ", ".join(area["items"]))
+        
+    print("\nExits number:")
+    for option, destination in area["exits"].items():
+        print(f"{option}) {destination}")
 
+
+def move_player(areas, state, choice):
+    area = areas[state["current_area"]]
+
+    if choice not in area["exits"]:
+        print("Invalid exit.")
+        return
+
+    destination = area["exits"][choice]
+
+    # Locked Door rule
+    if destination == "Stairs" and "Keys" not in state["inventory"]:
+        print("The door is locked. You need the keys.")
+        return
+
+    state["current_area"] = destination
+
+
+def take_item(areas, state):
+    area = areas[state["current_area"]]
+
+    if not area["items"]:
+        print("There is nothing to take.")
+        return
+
+    item = area["items"].pop(0)
+    state["inventory"].append(item)
+    print(f"You picked up: {item}")
+
+
+
+
+def show_inventory(state):
+    print("\nInventory:")
+    if not state["inventory"]:
+        print("(empty)")
+    else:
+        for item in state["inventory"]:
+            print("-", item)
+
+
+def solve_riddle():
+    print("\nRIDDLE:")
+    print("What has keys but can't open locks?")
+    answer = input("Your answer: ").strip().lower()
+
+    return answer == "keyboard"
 
 
 
 # basement.py
 
 def locked_basement():
+
     areas = build_areas()
-    
+
     state = {
         "current_area": "Corridor",
-        "inventory": [],
-        "puzzles": {},
+        "inventory": []
     }
+
+    print("=== THE LOCKED BASEMENT ===")
 
     while True:
         show_areas(areas, state)
-        show_actions()
-        choice = ask_int("Choose: ", 1, 4)
 
-        if choice == 1:
-            exits = areas[state["current_area"]]["exits"]
-            directions = list(exit.keys())
+        print("\nActions:")
+        print("M) Move")        
+        print("T) Take item")
+        print("I) Inventory")
+        print("Q) Quit")
 
-            for i, direction in enumerate(directions, start=1):
-                print(f"{1}) {direction} -> {exits[direction]}")
+        action = input("Choose an action: ").strip().upper()
 
-                exit_choice = ask_int("Exit: ", 1, len(directions))
-                direction = directions[exit_choice - 1]
-                state["current_area"] = exits[direction]
+        
+        if action == "M":
+            move_choice = input("Enter exit number: ").strip()
+            move_player(areas, state, move_choice)
 
-        elif choice == 2:
-            print("\nInventory:")
-            if not state["inventory"]:
-                print("(Nothing you have at the moment)")
-            else:
-                print(",".join(state["inventory"]))
+        elif action == "T":
+            take_item(areas, state)
 
-        elif choice == 3:
-            area = areas[state["current_area"]]
-            puzzle_name = area.get("puzzle")
+        elif action == "I":
+            show_inventory(state)
 
-            if puzzle_name is None:
-                print("No puzzle in this area.")
-
-        elif choice == 4:
-            print("Goodbye!!!")
+        elif action == "Q":
+            print("Goodbye!")
             break
+
+        # Final puzzle
+        if state["current_area"] == "Door2":
+            if solve_riddle():
+                print("The door unlocks. You escaped the basement!")
+                break
+            else:
+                print("Wrong answer. Try again.")
 
 if __name__=="__main__":
     locked_basement()     
