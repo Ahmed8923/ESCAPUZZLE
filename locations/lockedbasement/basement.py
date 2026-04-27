@@ -1,5 +1,5 @@
 
-from areas import build_areas
+from .areas import build_areas
 
 
 # --- INPUT VALIDATION ---
