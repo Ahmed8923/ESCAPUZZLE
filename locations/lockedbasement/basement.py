@@ -121,13 +121,23 @@ def locked_basement():
             print("Goodbye!")
             break
 
+
+#        if state["current_area"] == "Boxes":
+ #           print("There is Three boxes, open the boxes to find the key")
+   #         print("\nBoxes:")
+   #         print("1) Wooden Box")
+   #         print("2) Metal Box")
+   #         print("3) Dusty Box")
+
+
+
         # Final puzzle
-        if state["current_area"] == "Door2":
-            if solve_riddle():
-                print("The door unlocks. You escaped the basement!")
-                break
-            else:
-                print("Wrong answer. Try again.")
+ #       if state["current_area"] == "Door2":
+   #         if solve_riddle():
+  #              print("The door unlocks. You escaped the basement!")
+   #             break
+   #         else:
+   #             print("Wrong answer. Try again.")
 
 if __name__=="__main__":
     locked_basement()     
