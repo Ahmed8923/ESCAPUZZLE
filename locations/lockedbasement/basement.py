@@ -1,5 +1,6 @@
 
 from .areas import build_areas
+from .puzzles import build_puzzles
 
 
 # --- INPUT VALIDATION ---
@@ -57,12 +58,68 @@ def take_item(areas, state):
         print("There is nothing to take.")
         return
 
-    item = area["items"].pop(0)
+    # --- CORRIDOR SPECIAL RULE ---
+    if state["current_area"] == "Corridor":
+
+        # If only 1 item left → cannot take it
+        if len(area["items"]) == 1:
+            print("You must leave at least one item here.")
+            return
+
+        # First visit rule (only one pick allowed initially)
+        if not state.get("corridor_taken", False):
+            print("You can only take ONE item from here initially.")
+            state["corridor_taken"] = True
+
+    print("\nItems available:")
+    for i, item in enumerate(area["items"], 1):
+        print(f"{i}) {item}")
+
+    choice = input("Choose item number: ").strip()
+
+    if not choice.isdigit():
+        print("Invalid input.")
+        return
+
+    choice = int(choice)
+
+    if choice < 1 or choice > len(area["items"]):
+        print("Invalid choice.")
+        return
+
+    item = area["items"].pop(choice - 1)
     state["inventory"].append(item)
+
     print(f"You picked up: {item}")
 
+def drop_item(areas, state):
+    if not state["inventory"]:
+        print("You have nothing to drop.")
+        return
 
+    print("\nYour inventory:")
+    for i, item in enumerate(state["inventory"], 1):
+        print(f"{i}) {item}")
 
+    choice = input("Choose item to drop: ").strip()
+
+    if not choice.isdigit():
+        print("Invalid input.")
+        return
+
+    choice = int(choice)
+
+    if choice < 1 or choice > len(state["inventory"]):
+        print("Invalid choice.")
+        return
+
+    item = state["inventory"].pop(choice - 1)
+
+    # Put item back into current area
+    area = areas[state["current_area"]]
+    area["items"].append(item)
+
+    print(f"You dropped: {item}")
 
 def show_inventory(state):
     print("\nInventory:")
@@ -73,12 +130,30 @@ def show_inventory(state):
             print("-", item)
 
 
-def solve_riddle():
-    print("\nRIDDLE:")
-    print("What has keys but can't open locks?")
-    answer = input("Your answer: ").strip().lower()
+def run_puzzle(puzzle):
+    attempts = 3
 
-    return answer == "keyboard"
+    print("\nThis is not a simple puzzle...")
+    print("You have 3 attempts.\n")
+
+    while attempts > 0:
+        print("\nPuzzle:", puzzle["name"])
+        print(puzzle["question"])
+
+        answer = input("Your answer: ").strip().lower()
+
+        if answer == puzzle["answer"]:
+            print("Correct!")
+            return True
+        else:
+            attempts -= 1
+            print("Wrong! Attempts left:", attempts)
+
+            # Optional hint after first mistake
+            if attempts == 2:
+                print("Hint:", puzzle["hint"])
+
+    return False
 
 
 
@@ -87,22 +162,67 @@ def solve_riddle():
 def locked_basement():
 
     areas = build_areas()
+    puzzles = build_puzzles()
 
     state = {
         "current_area": "Corridor",
-        "inventory": []
+        "inventory": [],
+        "corridor_taken": False
     }
+
+    
 
     print("=== THE LOCKED BASEMENT ===")
 
     while True:
+
+        if state["current_area"] == "North" and not state.get("north_unlocked"):
+
+            print("\nIt's too dark to do anything here...")
+            print("You must solve a puzzle to continue.")
+
+            if "Torch" in state["inventory"]:
+                print("Your torch lights the room. You feel more confident...")
+
+            show_inventory(state)
+
+            print("\nChoose a puzzle:")
+            print("1) Number Pattern")
+            print("2) Logic Riddle")
+            print("3) Observation Puzzle")
+
+            choice = input("Choose: ").strip()
+
+            if choice == "1":
+                success = run_puzzle(puzzles["pattern"])
+            elif choice == "2":
+                success = run_puzzle(puzzles["logic"])
+            elif choice == "3":
+                success = run_puzzle(puzzles["observation"])
+            else:
+                print("Invalid choice.")
+                continue
+
+            if success:
+                print("\nThe darkness fades. You can now explore this area.")
+                state["north_unlocked"] = True
+            else:
+                print("\nYou failed the challenge...")
+                return False
+            
+            continue
+
         show_areas(areas, state)
 
         print("\nActions:")
         print("M) Move")        
         print("T) Take item")
+        print("D) Drop item")
         print("I) Inventory")
-        print("Q) Quit")
+        print("Q) Quit") 
+
+
+       
 
         action = input("Choose an action: ").strip().upper()
 
@@ -113,6 +233,9 @@ def locked_basement():
 
         elif action == "T":
             take_item(areas, state)
+        
+        elif action == "D":
+            drop_item(areas, state)
 
         elif action == "I":
             show_inventory(state)
@@ -121,23 +244,6 @@ def locked_basement():
             print("Goodbye!")
             break
 
-
-#        if state["current_area"] == "Boxes":
- #           print("There is Three boxes, open the boxes to find the key")
-   #         print("\nBoxes:")
-   #         print("1) Wooden Box")
-   #         print("2) Metal Box")
-   #         print("3) Dusty Box")
-
-
-
-        # Final puzzle
- #       if state["current_area"] == "Door2":
-   #         if solve_riddle():
-  #              print("The door unlocks. You escaped the basement!")
-   #             break
-   #         else:
-   #             print("Wrong answer. Try again.")
 
 if __name__=="__main__":
     locked_basement()     
