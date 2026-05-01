@@ -42,7 +42,7 @@ def build_areas():
                 "2": "North",
                 "3": "Door"
             },
-            "items": ["Keys", "Note"],
+            "items": [],
             "puzzle": None
         },
 

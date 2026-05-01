@@ -1,4 +1,7 @@
 from locations.locations import choose_location
+from locations.database import create_db
+
+create_db()
 
 
 # --- INPUT VALIDATION ---
