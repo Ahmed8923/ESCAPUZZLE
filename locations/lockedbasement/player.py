@@ -1,5 +1,5 @@
 
-# player.py is for player taking items and drop items look dor the items they have,
+# player.py is for player taking items and drop items look for the items they have,
 
 def take_item(areas, state):
     area = areas[state["current_area"]]

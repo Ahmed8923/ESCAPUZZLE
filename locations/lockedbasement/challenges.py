@@ -9,7 +9,6 @@ def build_puzzles():
             "name": "Number Pattern",
             "question": "3, 6, 7, 14, 15, ?",
             "answer": "30",
-            "hint": "Try alternating operations."
         },
 
         "logic": {
@@ -20,14 +19,12 @@ def build_puzzles():
                 "What am I?"
             ),
             "answer": "echo",
-            "hint": "Think about sound."
         },
 
         "observation": {
             "name": "Observation Puzzle",
             "question": "1 = 3, 2 = 3, 3 = 5, 4 = 4, 5 = ?",
             "answer": "4",
-            "hint": "Think about words, not numbers."
         }
     }
 
@@ -50,10 +47,6 @@ def run_puzzle(puzzle, state):
             state["lives"] -= 1
             print("Wrong!")
             print(f"Lives left: {state['lives']}")
-
-            # Show hint after first mistake (optional)
-            if state["lives"] == 2:
-                print("Hint:", puzzle["hint"])
 
             if state["lives"] <= 0:
                 print("You have no lives left...")

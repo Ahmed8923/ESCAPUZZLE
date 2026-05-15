@@ -54,7 +54,7 @@ def locked_basement():
         # --- North area ---
         if state["current_area"] == "North":
 
-            # If player DOES NOT have torch → block with puzzle
+            # If player DOES NOT have torch then block with puzzle
             if "Torch" not in state["inventory"] and not state.get("north_cleared", False):
 
                 print("\nIt's too dark to do anything here...")
@@ -90,7 +90,7 @@ def locked_basement():
 
                 continue
 
-                # If player HAS torch → allow to move next
+                # If player HAS torch allow to move next
             else:
                 print("\nYour torch lights the hallway.")
                 print("You can clearly see the path ahead.")
