@@ -151,6 +151,8 @@ def door_puzzle(state):
 
         print("The key remains stuck in the lock...")
 
+        state["door_unlocked"] = True
+        
         return True
     
     elif choice == "1":
