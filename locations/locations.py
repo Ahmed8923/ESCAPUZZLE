@@ -23,7 +23,7 @@ def choose_location():
     while True:
         print("\n--- CHOOSE YOUR LOCATION ---")
         print("1) The Locked Basement")
-        print("\nCooming Soon....")
+        print("\nComing Soon....")
         print("2) The Midnight Library")
         print("3) Grandfather's Room")
         print("")
