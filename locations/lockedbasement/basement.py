@@ -1,5 +1,4 @@
 
-from secrets import choice
 from .areas import build_areas
 from .challenges import build_puzzles, door_puzzle, run_puzzle, stairs_challenge, door2_puzzle, box_challenge
 from .player import take_item, drop_item, show_inventory
